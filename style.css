@@ -1,132 +1,209 @@
-/* Write some CSS below */
+/* Two studio light temperatures: daylight blue and tungsten yellow */
+:root {
+  color-scheme: light dark;
 
-body{
-font-family: Overpass;
-color:#404042;
-font-size: 18px;
-margin: 0;
+  --daylight: #1A48E3;
+  --tungsten: #FFC64B;
+  --glow: #FFEFC9;
+  --night: #0A1B5C;
+  --page: light-dark(#FFFFFF, #071140);
+  --text: light-dark(#0A1B5C, #FFEFC9);
+
+  --display: "Anybody", "Arial Black", sans-serif;
+  --body: "Overpass", system-ui, sans-serif;
+
+  --gutter: clamp(20px, 3.5vw, 64px);
+  --gap: clamp(20px, 2.5vw, 40px);
 }
 
-h1, h2, h3 {
-	color: #404042	;
-	font-family: Chivo;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-p {
-	color: #404042;
-	opacity: .7;
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 1.25rem/1.4 var(--body);
 }
 
-.container {
-	width: 800px;
-	margin: auto;
+h1, h2, h3, p {
+  margin: 0;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Banner */
 .banner {
-	 background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/background.webp');
-	 background-size: cover;
-	 background-position: center;
-	 padding: 150px 0;
-	 text-align: center;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  padding: 28px var(--gutter) 0;
+  background: linear-gradient(var(--daylight) 0 0) no-repeat;
+  /* The photo hangs below the blue */
+  background-size: 100% calc(100% - 9vw);
+  color: var(--glow);
+  overflow-x: clip;
 }
 
-.banner h1 {
-	color: white;
-	font-size: 45px;
-	margin: 0;
+.wordmark {
+  grid-column: 1 / -1;
+  font: 800 1.75rem/1 var(--display);
+  font-stretch: 110%;
 }
 
-.banner p {
-	color: white;
-	font-size: 24px;
+.headline {
+  grid-column: 1 / -1;
+  margin: clamp(40px, 4vw, 72px) 0 clamp(32px, 3.5vw, 56px);
+  font: 750 12.4vw/1.1 var(--display);
+  letter-spacing: -.02em;
 }
 
-
-.button-blue {
-	background-color: #1A48E3;
-	color: white;
-	padding: 10px 45px;
-	border-radius: 4px;
-	font-weight: bold;
-	display: inline-block;
-	text-decoration: none;
-	transition: .3s;
+/* radiate.js wraps the headline in these */
+.headline-text > span {
+  display: inline-block;
+  white-space: nowrap;
 }
 
-.button-blue:hover {
-	background-color: #0D1EC6;
-	color: white;
+.headline-text i {
+  font-style: normal;
 }
 
-.card-white {
-	background: white;
-	box-shadow: 0 0 16px rgba(0, 0, 0, 0.1);
-	border-radius: 4px;
-	width: 200px;
-	text-align: center;
-	padding: 24px;
-	margin: 8px;
+.button {
+  grid-column: 1 / span 4;
+  place-self: start;
+  padding: .85em 1.7em .75em;
+  border-radius: 99px;
+  background: var(--tungsten);
+  color: var(--night);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background-color .2s;
 }
 
-.card-white img {
-	width: 180px;
-	height: 180px;
-	object-fit: cover;
-	border-radius: 4px;
+.button:hover {
+  background: #FFFFFF;
 }
 
-.card-white h3 {
-	margin-bottom: 0;
+.button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 4px;
 }
 
-.cards {
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
-	grid-gap: 16px;
+.banner-photo {
+  grid-column: 5 / -1;
+  width: calc(100% + var(--gutter));
+  max-width: none;
 }
 
+/* Ideas */
+.ideas {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(56px, 7vw, 112px) var(--gap);
+  padding: clamp(72px, 9vw, 144px) var(--gutter);
+}
+
+.ideas h2 {
+  grid-column: 1 / -1;
+  font: 700 clamp(2rem, 3.6vw, 3.5rem)/1 var(--display);
+  letter-spacing: -.01em;
+}
+
+.idea img {
+  width: 100%;
+  height: clamp(260px, 38vw, 640px);
+  object-fit: cover;
+}
+
+.idea h3 {
+  margin: 24px 0 8px;
+  font: 750 clamp(2.25rem, 4.6vw, 4.5rem)/1 var(--display);
+  letter-spacing: -.02em;
+}
+
+.idea-courses {
+  grid-column: 1 / span 7;
+}
+
+.idea-podcasts {
+  grid-column: 8 / -1;
+}
+
+.idea-podcasts img {
+  object-position: 30% 50%;
+}
+
+.idea-talks {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+}
+
+.idea-talks img {
+  grid-column: 5 / -1;
+  grid-row: 1;
+  height: auto;
+}
+
+.idea-talks div {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+/* Footer */
 .footer {
-	background: #404042;
-	text-align: center;
-	padding: 24px 0;
-	margin-top: 40px;
+  padding: clamp(56px, 8vw, 128px) var(--gutter);
+  background: var(--tungsten);
+  color: var(--night);
 }
 
 .footer p {
-	color:white;
+  font: 750 clamp(2.5rem, 7.4vw, 9rem)/.95 var(--display);
+  letter-spacing: -.02em;
 }
 
-/* Cards media queries */
-@media (max-width: 800px) {
-  .cards {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  .headline {
+    font-size: 14.8vw;
+    line-height: 1.12;
   }
-  
-  .card-white {
-    width: auto;
+
+  /* One word per line */
+  .headline-text > span {
+    display: block;
+  }
+
+  .button,
+  .banner-photo,
+  .idea-courses,
+  .idea-podcasts,
+  .idea-talks div,
+  .idea-talks img {
+    grid-column: 1 / -1;
+  }
+
+  .banner-photo {
+    width: calc(100% + 2 * var(--gutter));
+    height: 72vw;
+    margin: 48px calc(-1 * var(--gutter)) 0;
+    object-fit: cover;
+    object-position: 62% 50%;
+  }
+
+  .idea-talks div {
+    grid-row: 2;
+  }
+
+  .idea img,
+  .idea-talks img {
+    height: 66vw;
   }
 }
-  
-/* Container media queries */
-@media (min-width: 500px) {
-  .container {
-    width: 400px;
-  }
-}
-
-
-@media (min-width: 800px) {
-  .container {
-    width: 600px;
-  }
-}
-
-@media (min-width: 1000px) {
-  .container {
-    width: 800px;
-  }
-}
-
-
-
-

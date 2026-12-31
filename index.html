@@ -2,57 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BeHow - Radiate</title>
+  <meta name="description" content="Radiate your knowledge. Record your masterclass or podcast, and prepare for your talk with BeHow.">
+  <meta name="theme-color" content="#1A48E3">
 
-  <!-- Change these Google fonts with your own choice -->
+  <!-- Anybody (display) has a width axis, which the headline effect relies on -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=Overpass:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Overpass:wght@100..900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script src="radiate.js" defer></script>
 </head>
 <body>
 
   <!-- Banner section -->
+  <header class="banner">
+    <p class="wordmark">BeHow</p>
+    <h1 class="headline">Radiate your knowledge</h1>
+    <a href="http://www.google.com" class="button">Start here</a>
+    <img class="banner-photo" src="images/background.webp" width="1200" height="675" fetchpriority="high"
+      alt="A film crew recording a speaker seated under studio lights in a warehouse">
+  </header>
 
-<div class="banner">
-  <h1>BeHow</h1>
-  <p>Radiate you knowledge</p>
-  <a href="http://www.google.com" class="button-blue"> Start here</a>
-</div>
+  <!-- Ideas section -->
+  <main class="ideas">
+    <h2>A few of our ideas</h2>
 
-  <!-- Cards section -->
+    <article class="idea idea-courses">
+      <img src="images/course.jpeg.webp" width="1000" height="667" loading="lazy"
+        alt="A camera screen showing a smiling woman being interviewed">
+      <div>
+        <h3>Courses</h3>
+        <p>Record your masterclass</p>
+      </div>
+    </article>
 
-<div class="container">  
-  <h2>A few of our Ideas</h2>
-  
-  <div class="cards">
-    <div class="card-white">  
-      <img src="images/course.jpeg.webp" alt="Primera foto" width="200">
-      <h3>Courses</h3>
-      <p>Record your Masterclass</p>
-    </div>
+    <article class="idea idea-podcasts">
+      <img src="images/podcast.jpg" width="4000" height="2649" loading="lazy"
+        alt="A studio microphone above a blank notepad and pen">
+      <div>
+        <h3>Podcasts</h3>
+        <p>Record your podcast</p>
+      </div>
+    </article>
 
-    <div class="card-white">
-      <img src="images/podcast.jpg" alt=Primera foto width="200">
-      <h3>Podcasts</h3>
-      <p>Record your Podcast</p>
-    </div>
-
-    <div class="card-white">
-      <img src="images/talk.jpg" alt=Primera foto width="200">
-      <h3>Talks</h3>
-      <p>Prepare for your Talk</p>
-    </div>  
-  </div>  
-  
-</div>
+    <article class="idea idea-talks">
+      <img src="images/talk.jpg" width="1024" height="576" loading="lazy"
+        alt="A speaker smiling as the audience applauds">
+      <div>
+        <h3>Talks</h3>
+        <p>Prepare for your talk</p>
+      </div>
+    </article>
+  </main>
 
   <!-- Footer section -->
-
-<div class="footer">
-  <p>Knowledge unites us</p>
-</div>
+  <footer class="footer">
+    <p>Knowledge unites us</p>
+  </footer>
 
 </body>
 </html>
